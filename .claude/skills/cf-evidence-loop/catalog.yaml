@@ -13,7 +13,7 @@
 # Access policy evidence (what was tested, when): https://github.com/senseiewok/cf-research/blob/main/landscape/registry-data-access.md
 
 schema_version: 1
-updated: 2026-11-16
+updated: 2026-11-28
 
 # access  : fetch     - automated download is permitted; tools may retrieve it
 #           api       - queryable API, permitted; not a file download
@@ -5530,3 +5530,62 @@ sources:
       eLife (DOI: 10.7554/eLife.107180; CC BY 4.0). Manually downloaded by
       maintainer on 2026-11-23 into git-ignored sources/downloads/tedman-2025/
       and benchmarked in benchmarks/cftr_dms_expression/; access remains manual.
+  - id: lnp-atlas-seo-2025
+    title: LNP Atlas Database v1 (Seo, Song and Baek 2025)
+    publisher: Zenodo
+    kind: dataset
+    access: manual
+    landing_page: https://zenodo.org/records/17243733
+    terms_url: https://zenodo.org/records/17243733
+    reference_doi: 10.1038/s41597-025-06456-w
+    claim_label: unverified
+    notes: >-
+      Zenodo record 17243733 (version v1 of concept DOI 10.5281/zenodo.17243732),
+      Dataset, published 2025-10-01. Rights field as read by the lead in a
+      browser on 2026-11-28: "License: Creative Commons Attribution 4.0
+      International". Not yet read by a person; claim_label stays unverified
+      until then. File LNP_Atlas_DB_202509_v1.csv, 1,785,032 bytes, Zenodo md5
+      f77ec01fe88e16f558c09c41bcc10610 (matched after download), lab-computed
+      SHA-256 624ba8424cc89855251ff20d8a3edf81f36e87a89b0f8c789c375860bbe83cb0.
+      Downloaded 2026-11-28 with the maintainer's permission into git-ignored
+      sources/downloads/lnp-atlas-2025/; access remains manual. Attribution:
+      Seo, Song and Baek, LNP Atlas Database v1, Zenodo,
+      https://doi.org/10.5281/zenodo.17243733, CC BY 4.0. The associated
+      article (CC BY-NC-ND 4.0) and the web site (all rights reserved, no
+      licence) are not the grant for this file. The CC BY grant may not cover
+      third-party content compiled from the source papers (not legally
+      assessed). Limits set 2026-11-28 after a Fable and Gemma review: use for
+      the held-out-study test of the lab's airway LNP model only; publish
+      aggregates and numeric derived tables with attribution and a link to the
+      licence; do not publish free-text columns (synthesis_info,
+      bioactivity_profile, nucleic_acid_sequence) until a person has looked at
+      them; do not redistribute the CSV (link the DOI); never use the web site
+      copy or the article's tables or figures. Counts and year range differ
+      between the record (1,092 formulations, 2010-2024), the paper and the
+      site; unverified.
+  - id: toledano-2024-readthrough-supp
+    title: Supplementary Tables of Toledano, Supek and Lehner 2024 (readthrough measurements)
+    publisher: Springer Nature (Nature Genetics)
+    kind: dataset
+    access: manual
+    landing_page: https://www.nature.com/articles/s41588-024-01878-5
+    terms_url: https://www.nature.com/articles/s41588-024-01878-5
+    reference_doi: 10.1038/s41588-024-01878-5
+    claim_label: unverified
+    notes: >-
+      Workbook 41588_2024_1878_MOESM4_ESM.xlsx, 10,227,370 bytes, lab-computed
+      SHA-256 83b4661d839e7450abb3a4266a0dc7e94260fd100f9a6efcc6e2bd77683a5b64,
+      downloaded 2026-11-28 from static-content.springer.com with the
+      maintainer's permission into git-ignored sources/downloads/toledano-2024/;
+      access remains manual. The article page, as read by the lead in a browser
+      on 2026-11-28, states it is Open Access under the Creative Commons
+      Attribution 4.0 International License and that all readthrough
+      measurements are in Supplementary Tables 3 and 11; the page gives no
+      separate licence line for the supplementary files. Not read by a person;
+      claim_label stays unverified until then. Admitted 2026-11-28 by a council
+      the maintainer delegated to, not by the maintainer reading the licence.
+      Limits: use Supplementary Table 3 for the CFTR readthrough context test
+      only; publish derived summary numbers with attribution, a link to the
+      licence and a note of changes made; never publish per-variant values or
+      redistribute the workbook. Readthrough is measured in reporter cells, not
+      airway cells.
