@@ -306,9 +306,10 @@ def svg(values: list, result: dict, periods=None, title: str = "", unit: str = "
     labels = [str(i + 1) for i in range(len(values))]
     if periods and len(periods) == len(values) and all(PERIOD_LABEL.match(p.strip()) for p in periods):
         labels = periods
-    every = max(1, len(values) // 12)
+    longest_label = max(len(str(label)) for label in labels)
+    every = max(1, math.ceil(len(values) * (longest_label * 6 + 10) / plot_w))    # leave room so labels do not overlap
     for i, label in enumerate(labels):
-        if i % every == 0 or i == len(values) - 1:
+        if i % every == 0:
             out.append(f'<text x="{x(i):.1f}" y="{top + plot_h + 16}" {font} font-size="10" fill="#555555" '
                        f'text-anchor="middle">{_clean(label, 10)}</text>')
     base = top + plot_h + 46
