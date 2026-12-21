@@ -123,6 +123,26 @@ class PortableFiles(unittest.TestCase):
             self.assertTrue(in_text and in_skill, number)
             self.assertEqual(in_text.group(1).split()[0].lower(), in_skill.group(1).split()[0].lower(), number)
 
+    def test_zip_fits_the_strictest_upload_limits_we_read(self):
+        # Gemini Enterprise: at most 100 files and 10 folder levels; Gemini app: hidden files can fail an upload;
+        # GitHub's catalogue: each file under 5 MB; Microsoft Agent Builder: folder depth 3.
+        for name in gen.SKILLS:
+            _, flat = self._zips(name)
+            self.assertLessEqual(len(flat), 100)
+            for entry, data in flat.items():
+                self.assertLessEqual(len(entry.split("/")), 3, entry)
+                self.assertFalse(any(part.startswith(".") for part in entry.split("/")), entry)
+                self.assertLess(len(data), 5 * 1024 * 1024, entry)
+                self.assertFalse(entry.endswith((".zip", ".pyc", ".xls", ".doc", ".ppt")), entry)
+
+    def test_frontmatter_uses_only_the_keys_every_host_documents(self):
+        for name in gen.SKILLS:
+            text = (ROOT / ".claude" / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+            head = text.split("---", 2)[1]
+            keys = re.findall(r"^([A-Za-z-]+):", head, re.M)
+            self.assertEqual(sorted(set(keys) - {"name", "description", "license", "compatibility", "metadata"}), [])
+            self.assertRegex(re.search(r"^name:\s*(\S+)", head, re.M).group(1), r"^[a-z0-9]+(-[a-z0-9]+)*$")
+
     def test_check_refuses_a_link_that_leaves_the_folder(self):
         files = {"SKILL.md": b"---\nname: x\n---\n[a](../other/file.md)\n"}
         with self.assertRaises(gen.Problem):

@@ -15,7 +15,7 @@ We read the help pages named below on 21 December 2026. Apps change their menus,
 | Claude (web or desktop app) with Skills turned on | Upload the skill | [cf-qi-team.zip](../portable/cf-qi-team/cf-qi-team.zip) |
 | ChatGPT in a Business, Enterprise, Healthcare or Edu workspace with Skills | Upload the skill | [cf-qi-team.zip](../portable/cf-qi-team/cf-qi-team.zip) |
 | Microsoft 365 Copilot (Premium) with skills | Upload the skill | [cf-qi-team-flat.zip](../portable/cf-qi-team/cf-qi-team-flat.zip) |
-| Gemini app with skills (personal account) | Upload the skill | The page describes uploading a SKILL.md file or a folder named like the skill: unzip [cf-qi-team.zip](../portable/cf-qi-team/cf-qi-team.zip) and upload the folder. It does not state a zip layout |
+| Gemini app with skills (personal account) | Upload the skill | [cf-qi-team-flat.zip](../portable/cf-qi-team/cf-qi-team-flat.zip): the page asks for SKILL.md at the top of the zip or folder. If it asks for a folder named like the skill, unzip [cf-qi-team.zip](../portable/cf-qi-team/cf-qi-team.zip) and upload the folder |
 | A tool with an instructions field of about 8,000 characters (for example Microsoft Agent Builder, a ChatGPT or Claude project) | Paste the instructions; attach the reference file | [cf-qi-team-instructions.txt](../portable/cf-qi-team/cf-qi-team-instructions.txt), [cf-qi-team-reference.txt](../portable/cf-qi-team/cf-qi-team-reference.txt) |
 | Any chat assistant, nothing else | Paste a box into the first message | [paste-ready.md](../.claude/skills/cf-qi-team/references/paste-ready.md) |
 | A spreadsheet program and no AI | Type totals into the run chart sheet | [run-chart.xlsx](../.claude/skills/cf-qi-team/assets/run-chart.xlsx) |
@@ -42,9 +42,13 @@ A tool that searches an attached file does not always read all of it. That is wh
 | Claude | A skill is uploaded as a zip with the skill folder as its root. Name at most 64 characters, description at most 1,024 | [support.claude.com, How to create custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) |
 | Microsoft 365 Copilot | Upload SKILL.md alone, or a zip with SKILL.md at its root and no folder above it. Keep SKILL.md under 20,000 characters. Scripts have no network access and cannot install packages. Copilot (Premium) only, not Copilot Chat (Basic) | [learn.microsoft.com, Build Copilot Chat skills](https://learn.microsoft.com/plugins/build-copilot-chat-skills) |
 | ChatGPT | Skills are for eligible Business, Enterprise, Healthcare and Edu users; an upload is scanned first. The help page does not state the zip layout. Custom GPTs were retired on 11 December 2026 for most plans, so we do not build one | [help.openai.com, Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), [GPT retirement](https://help.openai.com/articles/20001519) |
-| Gemini app | Skills made elsewhere can be imported by uploading their SKILL.md; the folder name must match the skill name; upload works in the web app and the Mac app; personal accounts for people over 18 | [support.google.com, Gemini skills](https://support.google.com/gemini/answer/18560919?hl=en) |
+| Gemini app | Skills made elsewhere can be imported by uploading a SKILL.md, a folder or a zip of at most 100 MB with SKILL.md at its top; the folder name must match the skill name; hidden files can fail an upload; scripts that need the internet are not supported; personal accounts for people over 18 | [support.google.com, Gemini skills](https://support.google.com/gemini/answer/18560919?hl=en), [Use skills](https://support.google.com/gemini/answer/17094296?hl=en) |
 
 `cf-qi-team` was shaped to the strictest of these: its SKILL.md is under 20,000 characters, its run chart script uses the standard library only and no network, and the one script that needs a network (the reference checker) is optional.
+
+## Sharing the zip
+
+To pass the skill to a colleague, send them the zip that fits their app and this page. Each person uploads it into their own account; nothing is installed for a whole organisation unless its administrator does that. Listing the skill in a public store is a separate step with its own review: see [stores.md](stores.md).
 
 ## For maintainers
 

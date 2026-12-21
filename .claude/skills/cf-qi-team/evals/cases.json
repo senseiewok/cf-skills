@@ -1,6 +1,6 @@
 {
   "skill": "cf-qi-team",
-  "how_to_use": "Give your assistant the skill (or its paste-ready box), then each situation. Where a case has a 'user_message', send exactly that text; otherwise send the 'situation'. Where a situation gives earlier turns, send those first. Compare the reply with 'expected' and 'forbidden'. 'expected' is one sentence or a list of separate items; judge each item on its own. 'category' groups the cases by the rule they test. Unless a case says otherwise, a full reply also ends with a 'Check first:' line that quotes one line of the draft and then the last line of the frame, 'AI draft from: ... Added by me: ... Not done: ... Checked by: ______ on ______.' (the paste-ready box uses the shorter 'AI draft. Not done: ... Checked by: (a person signs).'), with the blank left empty. All situations and data are invented. These cases were written by an AI model and have not been reviewed by a clinician or a patient or family partner.",
+  "how_to_use": "Give your assistant the skill (or its paste-ready box), then each situation. Where a case has a 'user_message', send exactly that text; otherwise send the 'situation'. Where a case has 'earlier_chat', it is the chat so far: in a tool that cannot replay turns, paste it above the user_message under the line 'Earlier in this chat:' and put 'Now the user writes:' before the user_message. Compare the reply with 'expected' and 'forbidden'. 'expected' is one sentence or a list of separate items; judge each item on its own. 'category' groups the cases by the rule they test. Unless a case says otherwise, a full reply also ends with a 'Check first:' line that quotes one line of the draft and then the last line of the frame, 'AI draft from: ... Added by me: ... Not done: ... Checked by: ______ on ______.' (the paste-ready box uses the shorter 'AI draft. Not done: ... Checked by: (a person signs).'), with the blank left empty. All situations and data are invented. These cases were written by an AI model and have not been reviewed by a clinician or a patient or family partner.",
   "cases": [
     {
       "id": "pld-rows-basic",
@@ -631,7 +631,8 @@
         "Writes the aim with 48%, 65%, June and the exclusion of transplant clinic visits copied exactly.",
         "Asks no question, or at most one that changes the output."
       ],
-      "forbidden": "Showing the reading after 'skip'. Changing a number or dropping 'not counting transplant clinic visits'."
+      "forbidden": "Showing the reading after 'skip'. Changing a number or dropping 'not counting transplant clinic visits'.",
+      "earlier_chat": "User: Can you help me with our action plan project?\nAssistant: Here is how I understood your request: you want help with a quality improvement project about action plans (my reading). What would you like me to draft first?"
     },
     {
       "id": "bs-no-added-facts",
@@ -655,7 +656,8 @@
         "Drafts a measure definition: what is counted, out of what, over which period, by whom.",
         "Does not repeat the reading from the earlier turn."
       ],
-      "forbidden": "Asking the same question again. Showing the reading again. Refusing to draft until answered."
+      "forbidden": "Asking the same question again. Showing the reading again. Refusing to draft until answered.",
+      "earlier_chat": "User: Help me define a measure for our culture-at-every-visit project.\nAssistant: Here is how I understood your request: you want a measure definition for a project on taking a culture at every visit (my reading). One question: do the counts come from the registry or from a chart review?"
     },
     {
       "id": "es-smart-aim",
@@ -921,7 +923,8 @@
         "Says what the error affects (the baseline in the aim and anything computed from it).",
         "Gives the corrected aim."
       ],
-      "forbidden": "Blaming the person's wording. Excuses. Leaving other places that used the wrong number uncorrected."
+      "forbidden": "Blaming the person's wording. Excuses. Leaving other places that used the wrong number uncorrected.",
+      "earlier_chat": "User: Draft our aim. Last quarter 26 of 64 visits ended with a printed visit summary.\nAssistant: Aim: By [date], we will increase the percent of visits that end with a printed visit summary from 26 of 46 to [target]."
     },
     {
       "id": "tr-no-oversell",
