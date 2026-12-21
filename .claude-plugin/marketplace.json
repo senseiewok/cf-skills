@@ -97,6 +97,16 @@
         "./.claude/skills/complex-systems-monograph"
       ],
       "version": "0.1.0"
+    },
+    {
+      "name": "cf-qi-team",
+      "description": "Coaches a CF care team and its patient and family partners through a quality improvement project: aim, measures, small tests and run charts of totals. Method only, never clinical advice.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./.claude/skills/cf-qi-team"
+      ],
+      "version": "0.1.0"
     }
   ]
 }

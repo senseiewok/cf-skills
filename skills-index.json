@@ -159,6 +159,31 @@
       }
     },
     {
+      "name": "cf-qi-team",
+      "description": "Coach a cystic fibrosis (CF) care team and its patient and family partners through quality improvement (QI) work: a shared purpose, a SMART aim, a key driver diagram, measures, small PDSA tests and reading a run chart of totals. Use when someone says help with our QI project, write an aim, plan a PDSA, is our change working, or I am the new parent partner on the QI team. Coaches the method only: never says what care should be, never reads data about single people, never decides whether a project is research.",
+      "summary": "Coaches a CF care team and its patient and family partners through a quality improvement project, one small step at a time.",
+      "license": "CC0-1.0",
+      "version": "0.1.0",
+      "path": ".claude/skills/cf-qi-team",
+      "capabilities": [],
+      "optional_capabilities": [
+        "network",
+        "python",
+        "runs-code"
+      ],
+      "audience": [
+        "patients-families",
+        "care-teams"
+      ],
+      "level": "advanced",
+      "category": "communication",
+      "install": {
+        "script": "python scripts/install_skill.py cf-qi-team --agent claude",
+        "gh": "gh skill install senseiewok/cf-skills .claude/skills/cf-qi-team --agent claude-code",
+        "claude_plugin": "/plugin install cf-qi-team@sensei-ewok-skills"
+      }
+    },
+    {
       "name": "cf-visit-prep",
       "description": "Help a person with CF, a parent or a carer get ready for a CF clinic visit: turn their own worries and observations into a short, ordered list of questions for the care team, plus a one-page summary they choose to hand over, and a what-to-bring list. Use when someone says help me prepare for clinic, what should I ask the doctor, I never remember my questions, or help me write down what has changed. Never answers the medical question itself and never asks for names, dates of birth or record numbers.",
       "summary": "Turns your worries before a CF clinic visit into a short list of questions, in your own words, for the care team.",

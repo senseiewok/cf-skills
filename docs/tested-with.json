@@ -269,6 +269,32 @@
     "status": "small",
     "cases": 3
    }
+  },
+  "cf-qi-team": {
+   "claude-haiku": {
+    "status": "pending"
+   },
+   "claude-sonnet": {
+    "status": "pending"
+   },
+   "claude-opus": {
+    "status": "pending"
+   },
+   "gemini": {
+    "status": "pending"
+   },
+   "gpt": {
+    "status": "pending"
+   },
+   "qwen": {
+    "status": "pending"
+   },
+   "gemma": {
+    "status": "pending"
+   },
+   "copilot": {
+    "status": "pending"
+   }
   }
  },
  "effect_run": "2026-10-08",

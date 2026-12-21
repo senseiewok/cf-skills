@@ -100,3 +100,6 @@ jobs:
       - name: cf-plain-language-rewrite tests
         working-directory: .claude/skills/cf-plain-language-rewrite
         run: python -m pytest -q tests
+      - name: cf-qi-team tests
+        working-directory: .claude/skills/cf-qi-team
+        run: python -m pytest -q tests

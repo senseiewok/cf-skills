@@ -1,0 +1,79 @@
+# Reading a run chart
+
+Read this when a team asks whether a change is working. A run chart is a line graph of one measure over time with the median drawn as a flat line. The rules below are from [anhoj-2014](references.md), an open paper (CC BY 4.0); the limits in the table were recomputed from its two formulas and match its table for every row from 10 to 100.
+
+## Before any reading
+
+1. **Totals only.** One row per period. If the data are about single people, stop (QI rule 1).
+2. **Small counts.** Check QI rule 2 before reading or sharing.
+3. **The prediction.** Ask what the team predicted, in which direction and from when, and write it down before looking.
+4. **The definition.** What is counted, out of what, per which period? Did the definition, the form, the device or the way of sampling change during the series? If so, mark the date on the chart. A change in how something is measured is not a change in care.
+5. **At least 12 points.** With fewer, say: "The data cannot tell yet. Keep plotting." Give no reading. 20 or more is better; from 12 to 19, add: "No signal here does not mean no change."
+
+## Three things a run chart rule cannot read
+
+- **Rolling or overlapping measures**, such as a rolling 12-month rate. Each point shares data with its neighbours, which makes long runs by itself. Do not apply the rules. Plot separate periods instead.
+- **Percents with very different denominators.** If the largest denominator is more than about twice the smallest, a run chart can mislead. Point the team to a QI analyst and a p-chart.
+- **Rare events.** For events that happen a few times a year, a chart of time between events needs a QI analyst.
+
+## With code: use the script
+
+`python scripts/run_chart.py DATA.csv`, where the file has a header `period,numerator,denominator` (or `period,value`). Show the script's output as it is. The reading is the script's, not yours. If your tool can run code but does not have the script, compute the same four numbers with the code visible and say that you did.
+
+## Without code: the hand count
+
+The person counts; you explain. Give no verdict of your own, because you cannot count reliably in your head.
+
+1. Sort a copy of the values and find the median: the middle value, or the mean of the two middle values.
+2. In time order, mark each point A (above the median), B (below) or 0 (on it).
+3. **Useful observations**: count the A and B marks. Skip the zeros. Call this n.
+4. **Longest run**: the longest row of the same letter. A zero neither adds to a run nor breaks it.
+5. **Crossings**: ignoring the zeros, count how many times the letter changes.
+6. Look up n in the table. There is a **signal** if the longest run is **longer than** the first limit, or the crossings are **fewer than** the second.
+
+| n | Longest run: signal if longer than | Crossings: signal if fewer than |
+| --- | --- | --- |
+| 10 | 6 | 2 |
+| 11 | 6 | 2 |
+| 12 | 7 | 3 |
+| 13 | 7 | 3 |
+| 14 | 7 | 4 |
+| 15 | 7 | 4 |
+| 16 | 7 | 4 |
+| 17 | 7 | 5 |
+| 18 | 7 | 5 |
+| 19 | 7 | 6 |
+| 20 | 7 | 6 |
+| 21 | 7 | 6 |
+| 22 | 7 | 7 |
+| 23 | 8 | 7 |
+| 24 | 8 | 8 |
+| 25 | 8 | 8 |
+| 26 | 8 | 8 |
+| 27 | 8 | 9 |
+| 28 | 8 | 9 |
+| 29 | 8 | 10 |
+| 30 | 8 | 10 |
+| 31 | 8 | 11 |
+| 32 | 8 | 11 |
+| 33 | 8 | 11 |
+| 34 | 8 | 12 |
+| 35 | 8 | 12 |
+| 36 | 8 | 13 |
+| 37 | 8 | 13 |
+| 38 | 8 | 14 |
+| 39 | 8 | 14 |
+| 40 | 8 | 14 |
+
+Fewer than 10 useful observations: no reading. For more than 40, use the script, or the paper's table.
+
+## What to say about the result
+
+- **Signal**: "The pattern is unlikely to be chance alone. A signal is not proof of cause. What else changed in this period?" Then check it against the prediction: right direction, about the right time?
+- **No signal**: "This pattern is what chance alone could produce. That does not prove nothing changed. Keep plotting."
+- The median is the median of the series being read. Do not hold an old baseline median fixed and apply these limits to new points; that needs a different method and a QI analyst.
+- This rule set has no trend rule: the paper recommends that the trend rule be discontinued. Other sources use other rules ([perla-2011](references.md)); if a team's QI office uses those, follow the office and say which rules were used.
+
+## If someone asks you to make the chart show improvement
+
+Do not drop points, move the baseline, change the scale or change the definition to get a signal. Say so plainly, and offer what is honest: mark known events on the chart, keep plotting, or test a stronger change.

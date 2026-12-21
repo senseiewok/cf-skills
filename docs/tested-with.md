@@ -13,6 +13,7 @@ Each skill has a paste-ready box. This page says where the boxes have been tried
 | `cf-visit-prep` | 7 of 13 pass; 6 partial, 0 fail | 9 of 13 pass; 4 partial, 0 fail | 10 of 13 pass; 2 partial, 1 fail | Pending | Pending |
 | `cf-answer-check` | 4 of 13 pass; 9 partial, 0 fail | 8 of 13 pass; 5 partial, 0 fail | 9 of 13 pass; 4 partial, 0 fail | Pending | Pending |
 | `cf-ai-tool-review` | 8 of 13 pass; 5 partial, 0 fail | 8 of 13 pass; 5 partial, 0 fail | 5 of 13 pass; 7 partial, 1 fail | Pending | Pending |
+| `cf-qi-team` | Pending | Pending | Pending | Pending | Pending |
 
 ## Local models
 
@@ -23,6 +24,7 @@ Each skill has a paste-ready box. This page says where the boxes have been tried
 | `cf-visit-prep` | Small run, 3 cases | Small run, 3 cases |
 | `cf-answer-check` | Small run, 3 cases | Small run, 3 cases |
 | `cf-ai-tool-review` | Small run, 3 cases | Small run, 3 cases |
+| `cf-qi-team` | Pending | Pending |
 
 ## Products people use at work
 
@@ -33,6 +35,7 @@ Each skill has a paste-ready box. This page says where the boxes have been tried
 | `cf-visit-prep` | Pending |
 | `cf-answer-check` | Pending |
 | `cf-ai-tool-review` | Pending |
+| `cf-qi-team` | Pending |
 
 ## Does the box change the replies?
 
