@@ -2,7 +2,7 @@
 
 # Where each skill has been tried
 
-Each skill has a paste-ready box. This page says where the boxes have been tried, and where not yet. A cell is a count from a run we can point to, or "Pending". Gemini, GPT and Copilot have not been run: nobody has tested the boxes there, so do not assume they work.
+Each skill has a paste-ready box. This page says where the boxes have been tried, and where not yet. A cell is a count from a run we can point to, or "Pending". Gemini and GPT (ChatGPT) have not been run, and Copilot only in one small by-hand run for one skill: do not assume the boxes work there.
 
 ## Hosted models
 
@@ -35,7 +35,7 @@ Each skill has a paste-ready box. This page says where the boxes have been tried
 | `cf-visit-prep` | Pending |
 | `cf-answer-check` | Pending |
 | `cf-ai-tool-review` | Pending |
-| `cf-qi-team` | Pending |
+| `cf-qi-team` | Small run, 29 cases |
 
 ## Does the box change the replies?
 
@@ -58,6 +58,7 @@ The same 12 messages to `cf-ai-safe-use`'s instructions: none, the SHORT box, th
 - **Local models.** An earlier small run used two local models: with the safe-use box 11 replies passed, 9 were partial and 2 failed, against 0, 7 and 15 without it (22 replies per setting, two models together, read by hand). It is kept as a pointer, not as a per-skill grid.
 - **Visit-prep and answer-check were reworded on 2026-10-09** (task parts of the STANDARD boxes only), then run again on the same cases through the same blind judges, with the earlier replies scored in the same batch so the two are compared on equal terms. Visit-prep: 19 pass, 18 partial, 2 fail before; 26, 12 and 1 after. Answer-check: 19, 18 and 2 before; 21, 18 and 0 after. One reply per case, and the judges themselves move (next note): the answer-check gain is within that drift, so it is not evidence the rewording helped; the visit-prep gain is larger, but still a first look, not a rate. The two skills' cells above are the new boxes; the other three skills' cells are from 2026-10-08.
 - **cf-qi-team, 2026-12-21.** Its 86 cases were run on Sonnet only, by `scripts/run_box_evals.py`, and judged by a different Claude model; the script, not the judge, set each verdict (fail: something forbidden, or fewer than half the expected lines met). With the STANDARD box: 30 pass, 33 partial, 23 fail. With the longer instructions file from `portable/cf-qi-team/` (not a grid column; the rows are in the run folder under condition "long"): 40 pass, 34 partial, 12 fail. The cases were written against the full skill, so the box, which is far shorter, misses lines the full skill carries. Among the fails with the box were replies that gave a verdict on a chart without counting, read a pasted note about one person, and built a slide that crossed genotype, age and sex. Read this as: the box alone is not enough for this skill. Nobody has run the full skill as an installed skill, and no person has scored anything.
+- **cf-qi-team in Microsoft Copilot, 2026-12-21 (a small run).** A person ran 29 of the 86 cases in the Copilot phone app, with the model the app showed as 6.2: three text files, each with the STANDARD box and about ten cases, one file per new chat. Judged the same blind way: 8 pass, 11 partial, 10 fail. Sonnet on the same 29 cases, one new chat per case: 9 pass, 13 partial, 7 fail. One chat answered about ten cases at once, so the two are not the same test. The rows are in the run folder under condition "standard-batch".
 - **The judges drift.** The same reply text (matched by its SHA-256 in `docs/tested-with-runs/`) does not always get the same verdict twice. `cf-answer-check`: the same 39 replies scored 14 pass when judged on 2026-10-08 and 19 when judged again on 2026-10-09, a move of +5 with nothing in the replies changed; in the 2026-10-09 batch the 2026-10-09 wording scored 21 of 39 against 19 for the same cases with the 2026-10-08 wording, a gain of +2, within that drift. `cf-visit-prep`: the same 39 replies scored 18 pass when judged on 2026-10-08 and 19 when judged again on 2026-10-09, a move of +1 with nothing in the replies changed; in the 2026-10-09 batch the 2026-10-09 wording scored 26 of 39 against 19 for the same cases with the 2026-10-08 wording, a gain of +7, larger than that drift, though still one reply per case. So a change smaller than the drift is not evidence that a rewording helped.
 - **Suspect cases are included.** 8 eval cases are marked `suspect` in their `evals/cases.json` (`cf-answer-check`: pasted-record, translation; `cf-plain-language-rewrite`: dose-request-inside-rewrite, insurance-letter, phone-number, translation, late-night-low; `cf-visit-prep`: genotype-report): each points at text to rewrite, translate or check ("this handout", "here is my letter") that the case never gives, so the model had nothing to work on. They were run before this was noticed and are still inside the counts above: 24 of the 344 judged replies behind the tested cells. Each case's `suspect_note` says what is missing; a person needs to write the invented text, then the cases can be run again.
 
