@@ -1,8 +1,8 @@
 # QI method: the steps and the sheets
 
-Read this for Coach, Build and Review. The method is the Model for Improvement, which the CF Learning Network papers name as the network's common method ([network-model.md](network-model.md)). The sheets and wording below are this lab's own drafts ("My suggestion"), not copies of any workbook. A team that has its QI office's templates should use those.
+Read this when drafting or checking an aim, a driver diagram, measures or a test. The method is the Model for Improvement, which the CF Learning Network papers name as the network's common method ([network-model.md](network-model.md)). The sheets and wording below are this lab's own drafts ("My suggestion"), not copies of any workbook. A team that has its QI office's templates should use those.
 
-One output per sitting. A huddle agenda, one PDSA sheet or one chart update is enough. If the person has ten minutes, ask which one they need and make only that.
+Produce the finished draft, with a visible blank such as `[baseline]` wherever a local fact is missing. One output per sitting: a huddle agenda, one PDSA sheet or one chart update is enough.
 
 ## The three questions
 

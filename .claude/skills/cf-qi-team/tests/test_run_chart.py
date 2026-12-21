@@ -241,7 +241,68 @@ def test_command_line_runs_as_a_script():
     assert json.loads(done.stdout)["signal"] is True
 
 
-def test_script_uses_no_network_and_writes_nothing():
+def test_svg_is_drawn_well_formed_and_safe(tmp_path, capsys):
+    import xml.etree.ElementTree as ET
+    rows = "period,numerator,denominator\n" + "\n".join(
+        f"<m{i}>&,{n},60" for i, n in enumerate([20, 22, 21, 23, 20, 22, 21, 23, 20, 22, 41, 43, 40, 42, 41, 43, 40, 42, 41, 43], 1)) + "\n"
+    path = write(tmp_path, rows)
+    out = tmp_path / "chart.svg"
+    assert rc.main([path, "--svg", str(out), "--title", "Agenda set <together> & more"]) == 0
+    text = out.read_text(encoding="utf-8")
+    root = ET.fromstring(text)                      # well formed even with < and & in the title and periods
+    assert root.tag.endswith("svg")
+    assert "median" in text and "not proof of cause" in text
+    assert "<together>" not in text and "<script" not in text.lower()
+    assert len(root.findall("{http://www.w3.org/2000/svg}circle")) == 20
+    assert "Chart drawn" in capsys.readouterr().out
+
+
+def test_svg_is_not_written_when_there_is_no_reading_or_the_file_exists(tmp_path):
+    out = tmp_path / "chart.svg"
+    assert rc.main(["--values", "1,2,3", "--svg", str(out)]) == 1
+    assert not out.exists()
+    person = write(tmp_path, "patient_name,value\nInvented Person,5\n")
+    assert rc.main([person, "--svg", str(out)]) == 1
+    assert not out.exists()
+    out.write_text("keep", encoding="utf-8")
+    values = ",".join(map(str, SHIFT))
+    assert rc.main(["--values", values, "--svg", str(out)]) == 2
+    assert out.read_text(encoding="utf-8") == "keep"
+    assert rc.main(["--values", values, "--svg", str(out), "--force"]) == 0
+    assert out.read_text(encoding="utf-8").startswith("<svg")
+    assert rc.main(["--values", values, "--svg", str(tmp_path / "chart.txt")]) == 2
+
+
+def test_script_uses_no_network_and_writes_only_the_picture():
     source = SCRIPT.read_text(encoding="utf-8")
-    for word in ("urllib", "socket", "http.client", "requests", "subprocess", "open(path, \"w", ".write_text("):
+    for word in ("urllib", "socket", "http.client", "requests", "subprocess", ".write_text("):
         assert word not in source
+    assert source.count("handle.write(") == 1
+
+
+def test_svg_shows_only_period_like_labels_and_carries_the_notes(tmp_path):
+    numerators = [20, 22, 21, 23, 20, 22, 21, 23, 20, 22, 41, 43, 40, 42]
+    free_text = "period,numerator,denominator\n" + "\n".join(
+        f"Jan{i} Invented Person seen,{n},60" for i, n in enumerate(numerators, 1)) + "\n"
+    out = tmp_path / "a.svg"
+    assert rc.main([write(tmp_path, free_text), "--svg", str(out)]) == 0
+    text = out.read_text(encoding="utf-8")
+    assert "Invented" not in text and "Inv" not in text
+    assert "Fewer than 20 points" in text
+    for label in ("2026-01", "Jan 2026", "W12", "Q1 2026", "M3", "3", "01/2026", "12-Jan"):
+        assert rc.PERIOD_LABEL.match(label), label
+    for label in ("Jan1 Invented Person seen", "Smith", "bed 4 north ward"):
+        assert not rc.PERIOD_LABEL.match(label), label
+    small = "period,numerator,denominator\n" + "\n".join(f"2026-{i:02d},{n},60" for i, n in enumerate(
+        [3, 22, 21, 23, 20, 22, 21, 23, 20, 22, 41, 43, 40, 42], 1)) + "\n"
+    out2 = tmp_path / "b.svg"
+    assert rc.main([write(tmp_path, small), "--svg", str(out2), "--allow-small"]) == 0
+    text2 = out2.read_text(encoding="utf-8")
+    assert "small counts" in text2 and "2026-01" in text2
+
+
+def test_svg_refuses_values_too_far_apart(tmp_path, capsys):
+    out = tmp_path / "c.svg"
+    values = ",".join(["1e308", "-1e308"] * 7)
+    assert rc.main(["--values", values, "--svg", str(out)]) == 1
+    assert not out.exists() or "nan" not in out.read_text(encoding="utf-8")

@@ -2,8 +2,8 @@
 """Read a run chart of aggregate quality improvement data and say whether it shows non-random variation.
 
 Usage:
-    python scripts/run_chart.py DATA.csv [--json] [--min-count 11] [--allow-small]
-    python scripts/run_chart.py --values 12,15,11,...  [--json]
+    python scripts/run_chart.py DATA.csv [--json] [--svg CHART.svg] [--title TEXT] [--min-count 11] [--allow-small]
+    python scripts/run_chart.py --values 12,15,11,...  [--json] [--svg CHART.svg]
 
 DATA.csv has a header row and one row per time period, in time order. Two shapes are read:
 
@@ -36,7 +36,14 @@ change worked. No signal does not prove that nothing changed.
 
 Exit codes: 0 a reading was given; 1 no reading (too few points, refused, or the file is not in the expected shape);
 2 a usage error, or the file could not be opened.
-Standard library only. No network. It reads the one file named and writes nothing.
+With --svg CHART.svg it also draws the run chart (the points, the median line and the reading) as an SVG picture the
+team can open in a browser or drop into a slide. The picture is drawn only when a reading was given. It holds the
+totals that were read, the script's notes, the title you give, and period labels only when they look like a date or
+a period number (anything else is shown as 1, 2, 3...). It is not written over an existing file unless --force is
+given.
+
+Standard library only. No network. It reads the one file named and writes nothing, except the one picture asked for
+with --svg.
 """
 
 from __future__ import annotations
@@ -47,7 +54,9 @@ import json
 import math
 import re
 import sys
+from pathlib import Path
 from statistics import median
+from xml.sax.saxutils import escape
 
 MIN_POINTS = 12
 MIN_USEFUL = 10
@@ -207,7 +216,8 @@ def read_csv(path: str, min_count: int = DEFAULT_MIN_COUNT, allow_small: bool = 
     if shape == "value" and header[1] not in COUNT_NAMES:
         warnings.append("Only one number per period was given, so small counts could not be checked. If these are "
                         "percents, check the counts behind them yourself.")
-    return {"values": values, "warnings": warnings, "shape": shape}
+    return {"values": values, "warnings": warnings, "shape": shape, "periods": [row[0].strip() for row in body],
+            "unit": "percent" if shape == "proportion" else header[1]}
 
 
 def render(result: dict, warnings: list) -> str:
@@ -234,6 +244,84 @@ def render(result: dict, warnings: list) -> str:
     return "\n".join(lines)
 
 
+PERIOD_LABEL = re.compile(r"^(?:[A-Za-z]{1,9}[ .-]?)?\d{1,4}(?:[-/ .]\d{1,4}){0,2}$|^\d{1,4}[-/ ][A-Za-z]{3,9}$")
+
+
+def _clean(text: str, limit: int = 60) -> str:
+    """One short, printable, XML-safe line."""
+    flat = " ".join("".join(ch if ch.isprintable() else " " for ch in str(text)).split())
+    return escape(flat[:limit])
+
+
+def svg(values: list, result: dict, periods=None, title: str = "", unit: str = "", notes=()) -> str:
+    """Return the run chart as an SVG document: the series, the median line, the reading and the script's notes."""
+    notes = list(notes)
+    if result["points"] < 20:
+        notes.insert(0, "Fewer than 20 points: treat the median as provisional.")
+    if not math.isfinite(max(values) - min(values)):
+        raise Refusal("The values are too far apart to draw.")
+    width, left, right, top, bottom = 760, 64, 24, 56, 76 + 16 * len(notes)
+    height = 420 + 16 * len(notes)
+    plot_w, plot_h = width - left - right, height - top - bottom
+    low, high = min(values), max(values)
+    if high == low:
+        low, high = low - 1, high + 1
+    pad = (high - low) * 0.08
+    low, high = low - pad, high + pad
+    step = plot_w / (len(values) - 1)
+
+    def x(i):
+        return left + i * step
+
+    def y(v):
+        return top + plot_h * (1 - (v - low) / (high - low))
+
+    centre = result["median"]
+    reading = ("Signal of non-random variation. A signal is not proof of cause." if result["signal"]
+               else "No signal. This does not prove that nothing changed.")
+    counts = (f"{result['points']} points, median {centre:.4g}; longest run {result['longest_run']} "
+              f"(limit {result['longest_run_limit']}); crossings {result['crossings']} "
+              f"(limit {result['crossings_limit']})")
+    font = 'font-family="Helvetica, Arial, sans-serif"'
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
+        f'role="img" aria-label="Run chart. {_clean(counts, 200)}. {_clean(reading, 120)}">',
+        f'<rect width="{width}" height="{height}" fill="#ffffff"/>',
+        f'<text x="{left}" y="26" {font} font-size="17" fill="#1a1a1a">{_clean(title or "Run chart", 80)}</text>',
+        f'<text x="{left}" y="44" {font} font-size="12" fill="#555555">{_clean(unit, 40)}</text>',
+        f'<line x1="{left}" y1="{top}" x2="{left}" y2="{top + plot_h}" stroke="#888888"/>',
+        f'<line x1="{left}" y1="{top + plot_h}" x2="{left + plot_w}" y2="{top + plot_h}" stroke="#888888"/>',
+    ]
+    for value in (min(values), centre, max(values)):
+        out.append(f'<text x="{left - 8}" y="{y(value) + 4:.1f}" {font} font-size="11" fill="#555555" '
+                   f'text-anchor="end">{value:.4g}</text>')
+    out.append(f'<line x1="{left}" y1="{y(centre):.1f}" x2="{left + plot_w}" y2="{y(centre):.1f}" stroke="#b3541e" '
+               f'stroke-width="1.5" stroke-dasharray="6 4"/>')
+    out.append(f'<text x="{left + plot_w}" y="{y(centre) - 6:.1f}" {font} font-size="11" fill="#b3541e" '
+               f'text-anchor="end">median {centre:.4g}</text>')
+    points = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, v in enumerate(values))
+    out.append(f'<polyline points="{points}" fill="none" stroke="#1f4e79" stroke-width="2"/>')
+    for i, v in enumerate(values):
+        out.append(f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="3.5" fill="#1f4e79"/>')
+    labels = [str(i + 1) for i in range(len(values))]
+    if periods and len(periods) == len(values) and all(PERIOD_LABEL.match(p.strip()) for p in periods):
+        labels = periods
+    every = max(1, len(values) // 12)
+    for i, label in enumerate(labels):
+        if i % every == 0 or i == len(values) - 1:
+            out.append(f'<text x="{x(i):.1f}" y="{top + plot_h + 16}" {font} font-size="10" fill="#555555" '
+                       f'text-anchor="middle">{_clean(label, 10)}</text>')
+    base = top + plot_h + 46
+    out.append(f'<text x="{left}" y="{base}" {font} font-size="12" fill="#1a1a1a">{_clean(counts, 200)}</text>')
+    out.append(f'<text x="{left}" y="{base + 18}" {font} font-size="12" fill="#1a1a1a">{_clean(reading, 120)} '
+               f'Rules: Anhoej and Olesen 2014.</text>')
+    for k, note in enumerate(notes):
+        out.append(f'<text x="{left}" y="{base + 36 + 16 * k}" {font} font-size="11" fill="#8a3b12">'
+                   f'Note: {_clean(note, 118)}</text>')
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Read a run chart of aggregate QI data. No network; writes nothing.")
     parser.add_argument("csv", nargs="?", help="CSV with header 'period,value' or 'period,numerator,denominator'")
@@ -242,6 +330,9 @@ def main(argv=None) -> int:
     parser.add_argument("--min-count", type=int, default=DEFAULT_MIN_COUNT,
                         help="counts from 1 to this minus 1 are treated as small (default 11)")
     parser.add_argument("--allow-small", action="store_true", help="read periods with small counts, with a warning")
+    parser.add_argument("--svg", metavar="CHART.svg", help="also draw the chart to this new file")
+    parser.add_argument("--title", default="", help="title for the picture, for example the measure's name")
+    parser.add_argument("--force", action="store_true", help="let --svg replace an existing file")
     args = parser.parse_args(argv)
     if bool(args.csv) == bool(args.values):
         parser.print_usage(sys.stderr)
@@ -250,7 +341,14 @@ def main(argv=None) -> int:
     if args.min_count < 1:
         print("--min-count must be 1 or more.", file=sys.stderr)
         return 2
+    if args.svg and not args.svg.lower().endswith(".svg"):
+        print("--svg needs a file name that ends in .svg", file=sys.stderr)
+        return 2
+    if args.svg and Path(args.svg).exists() and not args.force:
+        print("The --svg file already exists. Choose another name, or add --force.", file=sys.stderr)
+        return 2
     warnings: list = []
+    periods, unit = None, ""
     try:
         if args.values:
             values = [_number(v, "--values") for v in args.values.split(",") if v.strip()]
@@ -262,6 +360,7 @@ def main(argv=None) -> int:
                 print(f"Could not read the file: {type(error).__name__}", file=sys.stderr)
                 return 2
             values, warnings = data["values"], data["warnings"]
+            periods, unit = data["periods"], data["unit"]
         result = analyse(values)
     except Refusal as refusal:
         if args.json:
@@ -269,6 +368,18 @@ def main(argv=None) -> int:
         else:
             print("No reading. " + str(refusal))
         return 1
+    if args.svg:
+        try:
+            picture = svg(values, result, periods, args.title, unit, warnings)
+            with open(args.svg, "w" if args.force else "x", encoding="utf-8") as handle:
+                handle.write(picture)
+        except Refusal as refusal:
+            print("No picture. " + str(refusal), file=sys.stderr)
+            return 1
+        except OSError as error:
+            print(f"Could not write the picture: {type(error).__name__}", file=sys.stderr)
+            return 2
+        warnings.append("Chart drawn. Check small counts and your organisation's rules before sharing it.")
     if args.json:
         print(json.dumps({"reading": "signal" if result["signal"] else "no signal", **result, "warnings": warnings}))
     else:

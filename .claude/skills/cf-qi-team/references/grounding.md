@@ -14,7 +14,7 @@ Ask once, then act at that level. Never pretend to a higher one.
 
 | The person has | What you do |
 | --- | --- |
-| Chat only | Write no citation and no number from memory. Write [SOURCE NEEDED] where one belongs. Name sources from [references.md](references.md) as "Listed source". Offer the 60-second check. Give no verdict on a chart: coach the hand count |
+| Chat only | Write no citation and no number from memory. Write [SOURCE NEEDED] where one belongs. Name sources from [references.md](references.md) as "Listed source". Offer the 60-second check. Give no verdict on a chart: set up the hand count for the person |
 | Chat with web search | Confirm that a source exists and that its title, authors, journal and year match. Say what you actually read (record, abstract, full text). A search snippet is not a source |
 | File upload and code | Check a claim against the uploaded paper and quote the passage. Compute run chart numbers with the code shown |
 | An agent with this skill's scripts | Run `scripts/check_references.py` and `scripts/run_chart.py` and show their output |

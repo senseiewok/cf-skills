@@ -100,7 +100,7 @@
     },
     {
       "name": "cf-qi-team",
-      "description": "Coaches a CF care team and its patient and family partners through a quality improvement project: aim, measures, small tests and run charts of totals. Method only, never clinical advice.",
+      "description": "Does the drafting, charting and write-up work of a CF quality improvement project with the care team and its patient and family partners. Method and paperwork only, never clinical advice.",
       "source": "./",
       "strict": false,
       "skills": [

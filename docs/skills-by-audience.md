@@ -19,7 +19,7 @@ You do not need to install anything. Open the "Use it now" link, copy the box, a
 | [`cf-ai-safe-use`](../.claude/skills/cf-ai-safe-use/SKILL.md) | Ground rules so an AI gives general CF information, keeps your details private, and sends urgent worries to people. | [Use it now](../.claude/skills/cf-ai-safe-use/references/paste-ready.md) | base | safe-ai-use |
 | [`cf-answer-check`](../.claude/skills/cf-answer-check/SKILL.md) | Checks an AI answer about CF with you, one claim at a time, audits source support and retraction status, and marks what nobody could check yet. | [Use it now](../.claude/skills/cf-answer-check/references/paste-ready.md) | advanced | evidence |
 | [`cf-plain-language-rewrite`](../.claude/skills/cf-plain-language-rewrite/SKILL.md) | Makes a CF handout or letter easier to read without changing any number, name or warning, as a draft to check. | [Use it now](../.claude/skills/cf-plain-language-rewrite/references/paste-ready.md) | base | communication |
-| [`cf-qi-team`](../.claude/skills/cf-qi-team/SKILL.md) | Coaches a CF care team and its patient and family partners through a quality improvement project, one small step at a time. | [Use it now](../.claude/skills/cf-qi-team/references/paste-ready.md) | advanced | communication |
+| [`cf-qi-team`](../.claude/skills/cf-qi-team/SKILL.md) | Does the drafting, charting and write-up work of a CF quality improvement project with the team; the team decides. | [Use it now](../.claude/skills/cf-qi-team/references/paste-ready.md) | advanced | communication |
 | [`cf-visit-prep`](../.claude/skills/cf-visit-prep/SKILL.md) | Turns your worries before a CF clinic visit into a short list of questions, in your own words, for the care team. | [Use it now](../.claude/skills/cf-visit-prep/references/paste-ready.md) | base | communication |
 
 ## Care teams
@@ -32,7 +32,7 @@ You do not need to install anything. Open the "Use it now" link, copy the box, a
 | [`cf-ai-tool-review`](../.claude/skills/cf-ai-tool-review/SKILL.md) | A step-by-step review a clinic or patient group can use before trusting an AI tool; people make the final decision. | [Use it now](../.claude/skills/cf-ai-tool-review/references/paste-ready.md) | advanced | tool-evaluation |
 | [`cf-answer-check`](../.claude/skills/cf-answer-check/SKILL.md) | Checks an AI answer about CF with you, one claim at a time, audits source support and retraction status, and marks what nobody could check yet. | [Use it now](../.claude/skills/cf-answer-check/references/paste-ready.md) | advanced | evidence |
 | [`cf-plain-language-rewrite`](../.claude/skills/cf-plain-language-rewrite/SKILL.md) | Makes a CF handout or letter easier to read without changing any number, name or warning, as a draft to check. | [Use it now](../.claude/skills/cf-plain-language-rewrite/references/paste-ready.md) | base | communication |
-| [`cf-qi-team`](../.claude/skills/cf-qi-team/SKILL.md) | Coaches a CF care team and its patient and family partners through a quality improvement project, one small step at a time. | [Use it now](../.claude/skills/cf-qi-team/references/paste-ready.md) | advanced | communication |
+| [`cf-qi-team`](../.claude/skills/cf-qi-team/SKILL.md) | Does the drafting, charting and write-up work of a CF quality improvement project with the team; the team decides. | [Use it now](../.claude/skills/cf-qi-team/references/paste-ready.md) | advanced | communication |
 
 ## Researchers
 

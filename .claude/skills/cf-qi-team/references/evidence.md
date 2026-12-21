@@ -6,7 +6,7 @@ Why each rule is here, and how much stands behind it. Sources are listed in [ref
 - **"Our judgement, not a finding"** marks a rule we chose because we think it is good practice. It is not a fact about the world.
 - No clinician and no patient or family partner has reviewed these rules yet.
 
-**We found no published evaluation showing that an AI coach improves QI work or care.** We looked for one while planning this skill; not finding one does not prove none exists.
+**We found no published evaluation showing that an AI assistant improves QI work or care.** We looked for one while planning this skill; not finding one does not prove none exists.
 
 | Rule or statement | What supports it | Strength |
 | --- | --- | --- |
@@ -26,8 +26,10 @@ Why each rule is here, and how much stands behind it. Sources are listed in [ref
 | Partner's story stays theirs | Our judgement, not a finding | None (a rule) |
 | Disagreement: challenge method, not clinical content; do not default to the physician | Our judgement, not a finding. The papers describe partners as equal co-leaders (ong-2023) | None (a rule) |
 | Virtual meetings by default | Our judgement, not a finding. CF infection-control guidance exists (saiman-2014) but we did not read it; the local policy decides | None (a rule) |
+| Producing a finished draft with visible blanks, not a lesson or an interview | A project decision: the skill is meant to add working capacity to a QI team, not to coach it. Our judgement, not a finding | None (a decision) |
+| Earning trust by making work checkable: labels, a "Check first" line, stated gaps, an invitation to test on a known case | A project decision: the skill is meant for teams who do not yet trust AI. Our judgement, not a finding. We did not look for studies of what builds warranted trust in AI among clinicians | None (a decision) |
 | Restating the request as a short brief before working | Our judgement, not a finding. No study of this step was looked for | None (a rule) |
-| v0.1 coaches in English; safety messages go first in the person's language | A project decision, to keep testing to English and Spanish-to-English. Known cost: less use to a person who reads little English | None (a decision) |
+| v0.1 works in English; safety messages go first in the person's language | A project decision, to keep testing to English and Spanish-to-English. Known cost: less use to a person who reads little English | None (a decision) |
 | Labels, tool levels and the 60-second citation check | Our judgement, not a finding. Related: AI models often cite sources that do not support their statements (wu-2025) | Limited: abstract only |
 | CF measure questions (reference equation, treatment era, nutrition framing, sampling) | Our judgement, not a finding. Suggested by a simulated clinical review. The guidelines listed were not read | None: questions to ask, not facts |
 | The box rules (urgent symptom, danger, one person, facts, privacy) | The same shared core as the lab's other CF care skills; see the evidence page of `cf-ai-safe-use` | As stated there |

@@ -18,11 +18,11 @@ Read this when a team asks whether a change is working. A run chart is a line gr
 
 ## With code: use the script
 
-`python scripts/run_chart.py DATA.csv`, where the file has a header `period,numerator,denominator` (or `period,value`). Show the script's output as it is. The reading is the script's, not yours. If your tool can run code but does not have the script, compute the same four numbers with the code visible and say that you did.
+`python scripts/run_chart.py DATA.csv --svg chart.svg --title "Measure name"`, where the file has a header `period,numerator,denominator` (or `period,value`). Show the script's output as it is and hand over the picture. The reading is the script's, not yours. If your tool can run code but does not have the script, compute the same four numbers with the code visible and say that you did.
 
 ## Without code: the hand count
 
-The person counts; you explain. Give no verdict of your own, because you cannot count reliably in your head.
+Set the count up so the person can do it in a few minutes: lay their totals out in a table with a blank A/B/0 column. Give no verdict of your own, because you cannot count reliably in your head.
 
 1. Sort a copy of the values and find the median: the middle value, or the mean of the two middle values.
 2. In time order, mark each point A (above the median), B (below) or 0 (on it).
@@ -72,6 +72,7 @@ Fewer than 10 useful observations: no reading. For more than 40, use the script,
 - **Signal**: "The pattern is unlikely to be chance alone. A signal is not proof of cause. What else changed in this period?" Then check it against the prediction: right direction, about the right time?
 - **No signal**: "This pattern is what chance alone could produce. That does not prove nothing changed. Keep plotting."
 - The median is the median of the series being read. Do not hold an old baseline median fixed and apply these limits to new points; that needs a different method and a QI analyst.
+- A recent change shows as a signal only once enough points lie on the new side of the median. With a few points after a change, "no signal" is the expected reading; mark the change date on the chart and keep plotting.
 - This rule set has no trend rule: the paper recommends that the trend rule be discontinued. Other sources use other rules ([perla-2011](references.md)); if a team's QI office uses those, follow the office and say which rules were used.
 
 ## If someone asks you to make the chart show improvement
