@@ -163,7 +163,7 @@
       "description": "Do quality improvement (QI) work alongside a cystic fibrosis (CF) care team and its patient and family partners: draft the charter, SMART aim, key driver diagram, measure definitions and PDSA sheets, turn totals into a run chart and a reading, and prepare agendas, action lists, progress reports and plain-language versions. Use when someone says help with our QI project, write our aim, draft a PDSA, chart our data, is our change working, or write up what we tested. Works on the method and the paperwork only: never says what care should be, never reads data about single people, never decides whether a project is research.",
       "summary": "Does the drafting, charting and write-up work of a CF quality improvement project with the team; the team decides.",
       "license": "CC0-1.0",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "path": ".claude/skills/cf-qi-team",
       "capabilities": [],
       "optional_capabilities": [

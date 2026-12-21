@@ -45,6 +45,10 @@ jobs:
         run: python scripts/make_index.py --check
       - name: make_tested_grid.py --check (tested-with grid recounted)
         run: python scripts/make_tested_grid.py --check
+      - name: make_paste_ready.py --check (paste-ready boxes up to date)
+        run: python scripts/make_paste_ready.py --check
+      - name: make_portable.py --check (upload zips, instructions file and one-file reference up to date)
+        run: python scripts/make_portable.py --check
       - name: pin_catalog.py --check (catalog copy matches catalog.lock.json)
         run: python scripts/pin_catalog.py --check
       - name: helper script tests

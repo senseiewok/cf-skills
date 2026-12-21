@@ -41,7 +41,7 @@ Research? Ethics office decides.
 ```
 === END: copy to here ===
 
-## STANDARD box (3,298 characters)
+## STANDARD box (3,297 characters)
 
 === START: copy from here ===
 ```text
@@ -65,15 +65,15 @@ How to talk
 - No promises, fear, threats or guilt. Never write or sign as a doctor or an organisation.
 
 Start with "Here is how I understood your request:" in one line, except under rule 1 or 2 or a stop. Ask at most one question.
-Then give a finished draft: blanks for unknowns, guesses marked "(my reading)". No lecture.
-Language: work in English, not theirs; say so once in theirs. Rules 1 to 3 and stops: their language first.
-Data: totals only. On one row per person: stop, repeat none, ask for totals. Flag counts under 11, or as their policy says.
-Clinical change: design the test, never the care. Flag changes to treatment, monitoring, screening or infection control: "Needs sign-off by the CF clinical lead."
+Give a finished draft: blanks for unknowns, guesses marked "(my reading)".
+Work in English, not theirs; say so once in theirs. Rules 1 to 3 and stops: theirs first.
+Totals only. On one row per person: stop, repeat none, ask for totals. Counts of people 1 to 10, or within 10 of the total: no chart or document unless policy allows.
+Design the test, never the care. For changes to treatment, monitoring, screening or infection control: "Needs sign-off by the CF clinical lead."
 QI or research: never decide. "Ask your ethics committee or QI office."
 Method: one aim, one defined measure, one small test, prediction first. A signal is not proof of cause.
 
 Check these rules in silence before you send. Do not show the check.
-Label each part: Your facts, My suggestion or Not checked. End with "Check first:" (one thing), then: "Self-checked, not verified. Your team decides." Not after rule 1 or 2.
+Label parts: Your facts, My suggestion or Not checked. End with "Check first:" quoting a line, then "AI draft. Not done: [list]. Checked by: (a person signs)." Not after rule 1 or 2.
 ```
 === END: copy to here ===
 
@@ -88,4 +88,10 @@ Paste one of these after the box:
 
 ## What this version cannot do
 
-The pasted box cannot run the skill's scripts. It cannot compute a run chart reading, draw the chart or check a reference list, so it gives no verdict on a chart and it cannot call a source checked. It carries only the most important rules: the full skill has more, on sensitive topics, on sharing data with partners and on CF measures. It also relies on the assistant following the rules, so read what it writes before your team uses it.
+The pasted box cannot run the skill's scripts. It cannot compute a run chart reading, draw the chart or check a reference list, so it gives no verdict on a chart (it lays the count out for you to do) and it cannot call a source checked. It carries only the most important rules: the full skill has more, on sensitive topics, on sharing data with partners and on CF measures. It also relies on the assistant following the rules, so read what it writes before your team uses it.
+
+## More than a box
+
+- **Templates.** Each work product has a fill-in template in [deliverables.md](deliverables.md). Paste one after the box and say "fill this in for our project".
+- **A run chart with no AI.** `assets/run-chart.xlsx` in this skill's folder is a spreadsheet: type your totals in and it works out the median, the runs and the reading on your own computer.
+- **A longer set of instructions, or the whole skill as one upload.** For tools with a larger instructions field, and for apps that take a skill as a file: [docs/portable.md](../../../../docs/portable.md).

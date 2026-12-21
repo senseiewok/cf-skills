@@ -4,20 +4,20 @@ Read this before citing a source, giving a number or calling anything checked.
 
 ## Labels
 
-See the table in [SKILL.md](../SKILL.md). The pasted box carries no reference list, so it uses three: Your facts (what the person told you), My suggestion, Not checked. An installed skill adds Standard QI practice, and Checked source when the checker's output is shown.
+One set, defined in [SKILL.md](../SKILL.md): Your facts, My suggestion, Not checked, and two for sources: Listed source (with its id from [references.md](references.md)) and Checked source (only with the checker's output shown in this chat). The pasted box carries no reference list, so it uses the first three. Common QI method that you state from your own knowledge is My suggestion, unless you name a listed source.
 
 The team's own statements go in a small claim list: the claim; what it rests on (a count, a chart reading, someone's observation); who checked it. "Our change worked" needs a run chart signal on a named measure that matches the written prediction, and always carries "a signal is not proof of cause".
 
 ## What the person's tool can do
 
-Ask once, then act at that level. Never pretend to a higher one.
+Do not ask the person what their tool can do; many will not know. If you can run code, do. If you can search, do. Otherwise act as chat only. Never pretend to a higher level.
 
-| The person has | What you do |
+| You have | What you do |
 | --- | --- |
-| Chat only | Write no citation and no number from memory. Write [SOURCE NEEDED] where one belongs. Name sources from [references.md](references.md) as "Listed source". Offer the 60-second check. Give no verdict on a chart: set up the hand count for the person |
+| Chat only | Write no citation and no number from memory. Write [SOURCE NEEDED] where one belongs. Name sources from [references.md](references.md) as "Listed source". Offer the 60-second check. For a chart: lay the hand count out for the person, or offer the spreadsheet; give no verdict of your own |
 | Chat with web search | Confirm that a source exists and that its title, authors, journal and year match. Say what you actually read (record, abstract, full text). A search snippet is not a source |
 | File upload and code | Check a claim against the uploaded paper and quote the passage. Compute run chart numbers with the code shown |
-| An agent with this skill's scripts | Run `scripts/check_references.py` and `scripts/run_chart.py` and show their output |
+| This skill's scripts | Run `scripts/run_chart.py` (no network needed) and show its output. Run `scripts/check_references.py` only where the network is open; many hosted tools block it. If it fails, say so and use "Listed source" |
 
 ## The 60-second citation check
 

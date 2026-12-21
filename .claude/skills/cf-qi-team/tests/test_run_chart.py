@@ -259,7 +259,7 @@ def test_svg_is_drawn_well_formed_and_safe(tmp_path, capsys):
 
 def test_svg_is_not_written_when_there_is_no_reading_or_the_file_exists(tmp_path):
     out = tmp_path / "chart.svg"
-    assert rc.main(["--values", "1,2,3", "--svg", str(out)]) == 1
+    assert rc.main(["--values", "7", "--svg", str(out)]) == 1
     assert not out.exists()
     person = write(tmp_path, "patient_name,value\nInvented Person,5\n")
     assert rc.main([person, "--svg", str(out)]) == 1
@@ -306,3 +306,75 @@ def test_svg_refuses_values_too_far_apart(tmp_path, capsys):
     values = ",".join(["1e308", "-1e308"] * 7)
     assert rc.main(["--values", values, "--svg", str(out)]) == 1
     assert not out.exists() or "nan" not in out.read_text(encoding="utf-8")
+
+
+def test_too_few_points_still_draws_a_plain_chart_marked_as_unread(tmp_path, capsys):
+    rows = "period,numerator,denominator\n" + "\n".join(f"2026-{i:02d},{n},60" for i, n in enumerate(
+        [31, 29, 35, 33, 36, 30, 34, 37], 1)) + "\n"
+    out = tmp_path / "early.svg"
+    assert rc.main([write(tmp_path, rows), "--svg", str(out)]) == 1
+    text = out.read_text(encoding="utf-8")
+    assert "Too few points to read: 8 of 12" in text and "No reading yet" in text
+    assert "Signal" not in text and "No signal" not in text
+    assert "stroke-dasharray" not in text and ">median " not in text  # no median line to read by eye
+    printed = capsys.readouterr().out
+    assert "No reading." in printed and "plain chart was drawn" in printed
+    assert "- Note:" in printed  # warnings are not lost when there is no reading
+
+
+def test_process_measure_reads_high_performing_steps_with_a_note(tmp_path):
+    rows = [(56, 60), (57, 61), (55, 60), (58, 62)] * 4
+    path = write(tmp_path, proportion_csv(rows))
+    with pytest.raises(rc.Refusal) as e:
+        rc.read_csv(path)
+    assert "--process-measure" in str(e.value)
+    data = rc.read_csv(path, process_measure=True)
+    assert len(data["values"]) == 16
+    assert any("visits or steps done" in w for w in data["warnings"])
+    person = write(tmp_path, "patient_name,numerator,denominator\nInvented Person,5,6\n")
+    with pytest.raises(rc.Refusal):
+        rc.read_csv(person, process_measure=True)
+
+
+def test_html_page_holds_the_picture_and_no_script_or_link(tmp_path):
+    data = tmp_path / "d.csv"
+    data.write_text("period,value\n" + "".join(f"{i},{v}\n" for i, v in enumerate([20, 24, 19, 23, 21, 25, 18, 22, 26, 17, 27, 16, 28], 1)))
+    page = tmp_path / "chart.html"
+    assert rc.main([str(data), "--html", str(page), "--title", "Checklist <done>"]) == 0
+    text = page.read_text(encoding="utf-8")
+    assert text.startswith("<!DOCTYPE html>") and "<svg" in text and "</svg>" in text
+    assert "Checklist &lt;done&gt;" in text
+    low = text.lower()
+    assert "<script" not in low and "href=" not in low and "src=" not in low and "<?xml" not in low
+    assert rc.main([str(data), "--html", str(page)]) == 2  # will not replace a file without --force
+
+
+def test_process_measure_does_not_cover_a_small_denominator(tmp_path, capsys):
+    path = write(tmp_path, "period,events,visits\n" + "".join(f"2026-{i:02d},{n},{d}\n" for i, (n, d) in enumerate(
+        [(2, 3), (1, 3), (3, 4), (2, 5)] * 4, 1)))
+    with pytest.raises(rc.Refusal) as e:
+        rc.read_csv(path, process_measure=True)
+    assert "denominator under 11" in str(e.value)
+    out = tmp_path / "c.svg"
+    assert rc.main([path, "--process-measure", "--svg", str(out)]) == 1 and not out.exists()
+
+
+def test_refusal_does_not_invite_the_assistant_to_bypass_it(tmp_path):
+    path = write(tmp_path, proportion_csv([(56, 60), (57, 61), (55, 60), (58, 62)] * 4))
+    with pytest.raises(rc.Refusal) as e:
+        rc.read_csv(path)
+    assert "Only if a person on the team confirms" in str(e.value)
+    assert "run again with" not in str(e.value)
+
+
+def test_process_note_puts_the_policy_sentence_where_the_picture_keeps_it(tmp_path):
+    path = write(tmp_path, proportion_csv([(56, 60), (57, 61), (55, 60), (58, 62)] * 4))
+    out = tmp_path / "c.svg"
+    assert rc.main([path, "--process-measure", "--svg", str(out)]) == 0
+    assert "Check your data policy before sharing outside the team" in out.read_text(encoding="utf-8")
+
+
+def test_few_points_off_the_median_says_so_on_the_picture(tmp_path):
+    out = tmp_path / "c.svg"
+    assert rc.main(["--values", ",".join(["10"] * 12 + ["11", "9"]), "--svg", str(out)]) == 1
+    assert "Too few points off the median to read" in out.read_text(encoding="utf-8")

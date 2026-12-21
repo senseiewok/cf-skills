@@ -82,7 +82,7 @@ A half page the triad writes together: who does what; hours per month for each p
 
 ## One-page project file
 
-The person keeps this and pastes it at the start of the next chat, so intake is not repeated. It holds no patient information.
+The person keeps this and pastes it at the start of the next chat, so nothing has to be asked twice. The "So far" line of each reply is counted from it. It holds no patient information.
 
 ```text
 Project: __________   My role: __________   Country: __________
@@ -92,7 +92,8 @@ Measure and definition: __________
 Tests so far (date, what, prediction, result, decision): __________
 Next test: __________
 Sign-off flags open: __________
-Tools I have (chat only / web search / file upload / scripts): __________
+Points charted so far: ____ of the 12 a first reading needs
+Counts are of: people with a result / steps done out of all visits
 ```
 
 ## Quick output

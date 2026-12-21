@@ -56,8 +56,8 @@ The left column is in the papers. The right column is this lab's own design. Non
 | --- | --- |
 | Shared purpose, global and SMART aims in a key driver diagram | Helps a team write its own purpose, aim, drivers and change ideas from local facts. It does not rebuild the network's diagram |
 | Model for Improvement and PDSA cycles | One small test at a time, with a prediction written before the data |
-| QI skills assessment | A short question about QI experience that sets how much to explain |
-| Triad with role descriptions | Asks the person's role; prompts for each role; checks that the partner was in from the start |
+| QI skills assessment | Explains a term when asked, or when the person says they are new; it does not ask about experience |
+| Triad with role descriptions | Works from the role the person states; has products for each role; a charter names the partner from the start |
 | Annual scope of work | A short team agreement |
 | Timely data entry and collaborative visit planning | Two starter examples. Timely entry is marked as specific to the US registry |
 | Feasibility tested before wider testing | A three-step project path |
