@@ -66,7 +66,7 @@ class RealRepoTests(unittest.TestCase):
                     self.assertEqual(row[cid]["status"], "small")
                     recorded = [r for r in RUNS["2026-12-21"] if r["skill"] == skill and r["model"].startswith(cid) and r["test"] == "grid"]
                     self.assertTrue(recorded)
-                    self.assertTrue(all(n == row[cid]["cases"] for n in __import__("collections").Counter(r["wording"] for r in recorded).values()))
+                    self.assertTrue(all(n == row[cid]["cases"] for n in __import__("collections").Counter((r["model"], r["wording"]) for r in recorded).values()))
                     continue
                 self.assertEqual(row[cid], {"status": "pending"}, f"{skill} / {cid}: not run, so it must stay pending until a run is recorded")
 
