@@ -1172,10 +1172,10 @@ sources:
     redistribute: true
     claim_label: verified
     notes: >-
-      Cryo-EM, 2.8 angstrom (FSC 0.143 cut-off), deposited 2024-10-08; paper: The structures of protein kinase A in complex with CFTR: Mechanisms of phosphorylation and noncatalytic activation, PNAS 2024, DOI 10.1073/pnas.2409049121, PubMed 39495916.
+      Cryo-EM, 2.8 angstrom (FSC 0.143 cut-off), deposited 2024-10-08, released 2024-11-13; paper: The structures of protein kinase A in complex with CFTR: Mechanisms of phosphorylation and noncatalytic activation, PNAS 2024, DOI 10.1073/pnas.2409049121, PubMed 39495916 (PMC11573500; already verified PASS in sources/cite-check-ledger.jsonl).
       Header read directly from files.rcsb.org/download/9DW9.cif.gz on 2026-12-21 (333355 bytes, sha256 29200610764a888e88ee423051f0dcf8597211607d3ebb727e21b3dbe7d61627).
-      Contains TWO polymer entities: Entity 1 (Chain A) is Homo sapiens CFTR carrying the non-patient engineered mutation E1371Q; Entity 2 (Chain G) is Bos taurus cAMP-dependent protein kinase catalytic subunit alpha (PKA-C).
-      Any human CFTR model or 4K film render MUST isolate Chain A so bovine PKA-C is never rendered as part of human CFTR, and MUST disclose the E1371Q engineered mutation (and never describe 9DW9 as a wild-type misfolded or open-doorway patient channel).
+      Contains TWO polymer entities: Entity 1 (Chain A) is Homo sapiens CFTR carrying the non-patient engineered mutation E1371Q; Entity 2 (Chain G) is Bos taurus cAMP-dependent protein kinase catalytic subunit alpha (Bos taurus PKA-C).
+      Any human CFTR model or 4K film render MUST isolate Chain A so bovine PKA-C is never rendered as part of human CFTR, and MUST disclose the E1371Q engineered mutation (and never describe 9DW9 as a wild-type misfolded or open-doorway patient channel). Authors describe 9DW9 as channel-open, while an eLife reviewed preprint (105722) debates whether NBD-dimerized structures remain closed at the bottleneck; film and page copy must say "its authors describe it as open", never "the open gate".
       Licence: wwPDB policy makes PDB archive data files available under CC0 1.0 Universal (terms_url); files.rcsb.org allows scripted single-file download. Do not use data.rcsb.org/rest (disallowed by robots.txt).
 
   - id: uniprot-p13569
