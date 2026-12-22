@@ -1,11 +1,11 @@
 {
   "commit_date": "2026-12-22",
-  "copy_sha256": "84de589332bdaf6ce38f855d2f0ae2afdad62010900190b0de4bf50212d392f7",
+  "copy_sha256": "200c482c1943fa0ac92146ff8db72b2390b84461a3753bdca798e44428ca8ff8",
   "inputs": {
-    "sources/catalog.yaml": "df709bb899306c7ed46a2e23131afd41c21604a1f5fcd0d6bc9a91346eb3e8dd"
+    "sources/catalog.yaml": "dc4f6435cafe2de24e5ed9bcc763ebdf4b3c0efeee25be5f2d8dd379b0783b05"
   },
   "pinned_on": "2026-12-22",
-  "research_commit": "fb6427f57d32ce14b9047b4004689cd20c3ac935",
+  "research_commit": "45c8201807b41fd9b35d0cc24557de448d9b6af9",
   "schema_version": 1,
   "sources": 358
 }
