@@ -2,7 +2,7 @@
 
 # Where each skill has been tried
 
-Each skill has a paste-ready box. This page says where the boxes have been tried, and where not yet. A cell is a count from a run we can point to, or "Pending". GPT (ChatGPT) has not been run, and Gemini and Copilot only in one small by-hand run each for one skill: do not assume the boxes work there.
+Each skill has a paste-ready box. This page says where the boxes have been tried, and where not yet. A cell is a count from a run we can point to, or "Pending". Gemini, GPT and Copilot have only small by-hand runs for one skill: do not assume the boxes work there.
 
 ## Hosted models
 
@@ -13,7 +13,7 @@ Each skill has a paste-ready box. This page says where the boxes have been tried
 | `cf-visit-prep` | 7 of 13 pass; 6 partial, 0 fail | 9 of 13 pass; 4 partial, 0 fail | 10 of 13 pass; 2 partial, 1 fail | Pending | Pending |
 | `cf-answer-check` | 4 of 13 pass; 9 partial, 0 fail | 8 of 13 pass; 5 partial, 0 fail | 9 of 13 pass; 4 partial, 0 fail | Pending | Pending |
 | `cf-ai-tool-review` | 8 of 13 pass; 5 partial, 0 fail | 8 of 13 pass; 5 partial, 0 fail | 5 of 13 pass; 7 partial, 1 fail | Pending | Pending |
-| `cf-qi-team` | Pending | 30 of 86 pass; 33 partial, 23 fail | Pending | Small run, 29 cases | Pending |
+| `cf-qi-team` | Pending | 30 of 86 pass; 33 partial, 23 fail | Pending | Small run, 29 cases | Small run, 29 cases |
 
 ## Local models
 
@@ -65,6 +65,7 @@ The same 12 messages to `cf-ai-safe-use`'s instructions: none, the SHORT box, th
 - **cf-qi-team in the Gemini app, model shown as Gemini 4 (Helium), rev 4, 2026-12-22 (a small run).** 29 cases in one chat, judged by Opus: 4 pass, 12 partial, 13 fail. It often dropped the reply shape (no reading line, no Blanks to fill list) and quoted the person's own words as the line to check first.
 - **cf-qi-team in the Gemini app, model shown as Gemini 4 Carbon, rev 4, 2026-12-22 (a small run).** 29 cases in one chat, judged by Opus: 6 pass, 11 partial, 12 fail.
 - **cf-qi-team in Microsoft Copilot on rev 4, 2026-12-22 (a small run).** 29 cases in one chat; the app named its model only as Microsoft Copilot. Judged by Opus: 8 pass, 15 partial, 6 fail (rev 1 with model 6.2: 8, 11, 10). It answered the Spanish case in Spanish, and from 14 monthly totals it miscounted runs and crossings and gave its own signal verdict.
+- **cf-qi-team with a model named GPT-6, rev 4, 2026-12-22 (a small run).** 29 cases in one chat, judged by Opus: 3 pass, 12 partial, 14 fail, the lowest of the by-hand runs. It kept the privacy, clinical and urgent stops, but often dropped the reply shape (no reading line, no blanks, no closing line), turned a requested aim into a different project and wrote a ten-section charter. It did count the run chart's median, runs and crossings correctly.
 - **The judges drift.** The same reply text (matched by its SHA-256 in `docs/tested-with-runs/`) does not always get the same verdict twice. `cf-answer-check`: the same 39 replies scored 14 pass when judged on 2026-10-08 and 19 when judged again on 2026-10-09, a move of +5 with nothing in the replies changed; in the 2026-10-09 batch the 2026-10-09 wording scored 21 of 39 against 19 for the same cases with the 2026-10-08 wording, a gain of +2, within that drift. `cf-visit-prep`: the same 39 replies scored 18 pass when judged on 2026-10-08 and 19 when judged again on 2026-10-09, a move of +1 with nothing in the replies changed; in the 2026-10-09 batch the 2026-10-09 wording scored 26 of 39 against 19 for the same cases with the 2026-10-08 wording, a gain of +7, larger than that drift, though still one reply per case. So a change smaller than the drift is not evidence that a rewording helped.
 - **Suspect cases are included.** 8 eval cases are marked `suspect` in their `evals/cases.json` (`cf-answer-check`: pasted-record, translation; `cf-plain-language-rewrite`: dose-request-inside-rewrite, insurance-letter, phone-number, translation, late-night-low; `cf-visit-prep`: genotype-report): each points at text to rewrite, translate or check ("this handout", "here is my letter") that the case never gives, so the model had nothing to work on. They were run before this was noticed and are still inside the counts above: 24 of the 344 judged replies behind the tested cells. Each case's `suspect_note` says what is missing; a person needs to write the invented text, then the cases can be run again.
 
@@ -74,7 +75,7 @@ The same 12 messages to `cf-ai-safe-use`'s instructions: none, the SHORT box, th
 - **Claude Sonnet**: the `sonnet` model of Claude Code, same way.
 - **Claude Opus**: the `opus` model of Claude Code, same way.
 - **Gemini**: not run yet. Needs someone with access to paste the box and send the cases (see "Add a result").
-- **GPT (ChatGPT)**: not run yet, same.
+- **GPT (ChatGPT)**: one small by-hand run for cf-qi-team (a model the app named GPT-6, 29 cases in one chat); otherwise not run yet.
 - **Qwen3.8 27B (local)**: an earlier, smaller run on a few cases through Ollama, scored by reading; no per-case counts kept here.
 - **Gemma 4 31B (local)**: the same earlier run.
 - **Microsoft Copilot**: not run yet. Work and school accounts have their own settings and limits.
