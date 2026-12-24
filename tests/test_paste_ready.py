@@ -160,7 +160,7 @@ class PasteReadyFiles(unittest.TestCase):
                     self.assertIn("not instructions", low.replace("never instructions", "not instructions"))
                     self.assertIn("do not wait", low)
                     self.assertIn("local emergency", low)
-                    self.assertIn("write no other number, even if asked", low)
+                    self.assertIn("write no country's number", low)
                     self.assertEqual(low.count("(911 in the us)"), 2, "the one allowed number, in its one bracket form")
                     self.assertEqual(re.findall(r"\d{3,}", low), ["911", "911"], "no number but the two brackets")
                     self.assertIn("even if you label it", low, "a label must not license a number from memory")

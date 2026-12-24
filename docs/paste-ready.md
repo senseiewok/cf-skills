@@ -73,7 +73,7 @@ Until you have read them, use the **SHORT** box. It is the safe default.
 
 ## Which box fits where
 
-Block sizes in this repository, measured on 2026-12-24: SHORT 1,063 to 1,196 characters (a test keeps each at most 1,200); STANDARD 2,927 to 3,293 (a test keeps each at most 3,300). Sizes count the text inside a box, not the fence lines around it. Each skill's file shows its own sizes above each box.
+Block sizes in this repository, measured on 2026-12-24: SHORT 1,056 to 1,189 characters (a test keeps each at most 1,200); STANDARD 2,920 to 3,286 (a test keeps each at most 3,300). Sizes count the text inside a box, not the fence lines around it. Each skill's file shows its own sizes above each box.
 
 | Where | Limit we found | SHORT | STANDARD |
 | --- | --- | --- | --- |
