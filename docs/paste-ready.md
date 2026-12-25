@@ -2,7 +2,7 @@
 
 We read these help pages on 8 October 2026. Apps change often, so check the app's own help page.
 
-Five CF skills in this repository have a `paste-ready.md` file: [`cf-ai-safe-use`](../.claude/skills/cf-ai-safe-use/references/paste-ready.md), [`cf-plain-language-rewrite`](../.claude/skills/cf-plain-language-rewrite/references/paste-ready.md), [`cf-visit-prep`](../.claude/skills/cf-visit-prep/references/paste-ready.md), [`cf-answer-check`](../.claude/skills/cf-answer-check/references/paste-ready.md) and [`cf-ai-tool-review`](../.claude/skills/cf-ai-tool-review/references/paste-ready.md). Each file has two boxes (blocks) of plain text: SHORT and STANDARD. You copy one box into an AI app. There is nothing to install.
+Six CF skills in this repository have a `paste-ready.md` file: [`cf-ai-safe-use`](../.claude/skills/cf-ai-safe-use/references/paste-ready.md), [`cf-plain-language-rewrite`](../.claude/skills/cf-plain-language-rewrite/references/paste-ready.md), [`cf-visit-prep`](../.claude/skills/cf-visit-prep/references/paste-ready.md), [`cf-answer-check`](../.claude/skills/cf-answer-check/references/paste-ready.md), [`cf-ai-tool-review`](../.claude/skills/cf-ai-tool-review/references/paste-ready.md) and [`cf-qi-team`](../.claude/skills/cf-qi-team/references/paste-ready.md). Each file has two boxes (blocks) of plain text: SHORT and STANDARD. You copy one box into an AI app. There is nothing to install.
 
 **Use the standard box where your tool accepts it; if your tool says the text is too long, use the short box.**
 
@@ -73,12 +73,12 @@ Until you have read them, use the **SHORT** box. It is the safe default.
 
 ## Which box fits where
 
-Block sizes in this repository, measured on 2026-10-08: SHORT 1,067 to 1,200 characters (a test keeps each at most 1,200); STANDARD 2,927 to 3,278 (a test keeps each at most 3,300). Sizes count the text inside a box, not the fence lines around it. Each skill's file shows its own sizes above each box.
+Block sizes in this repository, measured on 2026-12-24: SHORT 1,056 to 1,189 characters (a test keeps each at most 1,200); STANDARD 2,920 to 3,286 (a test keeps each at most 3,300). Sizes count the text inside a box, not the fence lines around it. Each skill's file shows its own sizes above each box.
 
 | Where | Limit we found | SHORT | STANDARD |
 | --- | --- | --- | --- |
 | Microsoft Agent Builder, Instructions field | 8,000 characters | Fits | Fits |
-| Claude organization instructions | 3,000 characters | Fits | Fits for `cf-ai-safe-use`. Over 3,000 characters, so it does not fit, for `cf-ai-tool-review`, `cf-answer-check`, `cf-plain-language-rewrite` and `cf-visit-prep`: use their short box there |
+| Claude organization instructions | 3,000 characters | Fits | Fits for `cf-ai-safe-use`. Over 3,000 characters, so it does not fit, for `cf-ai-tool-review`, `cf-answer-check`, `cf-plain-language-rewrite`, `cf-qi-team` and `cf-visit-prep`: use their short box there |
 | Claude account or project instructions; Gemini Gems; Instructions for Gemini | No limit stated on the page we read | Test a paste | Test a paste |
 | ChatGPT | Pages not read | Use this one | Read the maker's page first |
 | The first message of a new chat | No limit stated on the pages we read | Test a paste | Test a paste |

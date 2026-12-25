@@ -97,6 +97,16 @@
         "./.claude/skills/complex-systems-monograph"
       ],
       "version": "0.1.0"
+    },
+    {
+      "name": "cf-qi-team",
+      "description": "Does the drafting, charting and write-up work of a CF quality improvement project with the care team and its patient and family partners. Method and paperwork only, never clinical advice.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./.claude/skills/cf-qi-team"
+      ],
+      "version": "0.2.0"
     }
   ]
 }

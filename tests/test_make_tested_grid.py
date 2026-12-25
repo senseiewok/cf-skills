@@ -62,6 +62,12 @@ class RealRepoTests(unittest.TestCase):
     def test_untested_products_are_shown_as_pending(self):
         for skill, row in DATA["cells"].items():
             for cid in ("gemini", "gpt", "copilot"):
+                if (skill, cid) in (("cf-qi-team", "copilot"), ("cf-qi-team", "gemini"), ("cf-qi-team", "gpt")):  # small by-hand runs, rows in docs/tested-with-runs/2026-12-21/
+                    self.assertEqual(row[cid]["status"], "small")
+                    recorded = [r for r in RUNS["2026-12-21"] if r["skill"] == skill and r["model"].startswith(cid) and r["test"] == "grid"]
+                    self.assertTrue(recorded)
+                    self.assertTrue(all(n == row[cid]["cases"] for n in __import__("collections").Counter((r["model"], r["wording"]) for r in recorded).values()))
+                    continue
                 self.assertEqual(row[cid], {"status": "pending"}, f"{skill} / {cid}: not run, so it must stay pending until a run is recorded")
 
     def test_every_tested_cell_is_a_count_with_a_date(self):
